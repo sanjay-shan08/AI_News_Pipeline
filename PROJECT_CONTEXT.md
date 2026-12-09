@@ -82,8 +82,9 @@
 
 - **Completed:**
   - **Phase 0:** Documentation & architecture blueprint (`README.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`).
-  - **Phase 1:** Project scaffolding (`pyproject.toml`, `.env.example`, `.gitignore`), `config.py`, `schemas.py`, modular ingestion (`ingestion/base.py`, `cleaner.py`, `rss.py`, `html.py`), saved RSS/Atom/HTML fixtures, and `tests/test_ingestion.py` (**6 passed in 0.82s**, zero warnings).
+  - **Phase 1:** Project scaffolding (`pyproject.toml`, `.env.example`, `.gitignore`), `config.py`, `schemas.py`, modular ingestion (`ingestion/base.py`, `cleaner.py`, `rss.py`, `html.py`), saved RSS/Atom/HTML fixtures, and `tests/test_ingestion.py` (**6 passed**).
+  - **Phase 2:** URL canonicalization (`dedup/url_norm.py` stripping `utm_*`, tracking params, `www.`, default ports, fragments) and event-level clustering (`dedup/clusterer.py` with currency/unit normalization, entity/amount overlap guard, 14-day window guard, deterministic `cluster_<hash>` IDs) plus `tests/test_dedup.py` (**12 total passed in 0.74s**, zero warnings).
 - **Pending User Input (Optional / Defaults Available):**
   - Preferred live LLM provider for final demo (`LLM_PROVIDER`: `mock`, `openai`, or `gemini` in `.env.example`).
   - Any custom RSS/HTML source overrides beyond the 3 defaults (`TechCrunch`, `Crunchbase News`, `Y Combinator Blog`).
-- **Next Up:** **Phase 2** — `src/news_digest/dedup/url_norm.py`, `src/news_digest/dedup/clusterer.py`, and `tests/test_dedup.py`.
+- **Next Up:** **Phase 3** — `src/news_digest/extraction/` (`llm_client.py`, `prompts.py`, `extractor.py`), `src/news_digest/grounding/` (`verifier.py`, `ranker.py`), LLM JSON fixtures, and `tests/test_extraction_grounding.py`.
