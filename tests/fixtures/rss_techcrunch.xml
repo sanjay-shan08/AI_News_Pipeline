@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>TechCrunch Startups</title>
+    <link>https://techcrunch.com</link>
+    <description>Latest startup and VC coverage</description>
+    <item>
+      <title>Veloce AI raises $42M Series B led by Sequoia Capital</title>
+      <link>https://techcrunch.com/2026/12/08/veloce-ai-series-b/?utm_source=rss&amp;utm_medium=feed</link>
+      <pubDate>Tue, 08 Dec 2026 14:30:00 GMT</pubDate>
+      <description><![CDATA[<p>Veloce AI announced a <strong>$42M Series B</strong> round led by Sequoia Capital with participation from Benchmark to scale enterprise inference routing.</p><div class="newsletter-box">Subscribe to our daily newsletter!</div>]]></description>
+    </item>
+    <item>
+      <title>Former Stripe VP Maya Lin joins OrbitPay as Chief Product Officer</title>
+      <link>https://techcrunch.com/2026/12/08/maya-lin-orbitpay/</link>
+      <pubDate>Tue, 08 Dec 2026 11:00:00 GMT</pubDate>
+      <content:encoded><![CDATA[<p>OrbitPay has appointed Maya Lin, previously VP of Platform at Stripe, as its new Chief Product Officer ahead of its European expansion.</p><script>trackEvent('read');</script>]]></content:encoded>
+    </item>
+    <item>
+      <title>Brief note on cloud GPU pricing trends</title>
+      <link>https://techcrunch.com/2026/12/07/cloud-gpu-pricing/</link>
+      <description><![CDATA[<p>Short summary only.</p>]]></description>
+    </item>
+  </channel>
+</rss>

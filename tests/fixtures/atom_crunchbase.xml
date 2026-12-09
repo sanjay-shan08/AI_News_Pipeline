@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Crunchbase News</title>
+  <link href="https://news.crunchbase.com/"/>
+  <updated>2026-12-08T16:00:00Z</updated>
+  <entry>
+    <title>Enterprise AI Router Veloce AI Closes $42 Million Series B</title>
+    <link href="https://news.crunchbase.com/ai/veloce-ai-42m-series-b/?ref=atom"/>
+    <published>2026-12-08T15:15:00Z</published>
+    <summary type="html">&lt;p&gt;San Francisco startup Veloce AI secured $42 million in Series B financing from Sequoia Capital and Benchmark to expand multi-cloud model routing.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Best Espresso Machines for Remote Workers in 2026</title>
+    <link href="https://news.crunchbase.com/lifestyle/espresso-machines-2026/"/>
+    <updated>2026-12-07T09:00:00Z</updated>
+    <summary type="text">A roundup of countertop espresso makers for home offices.</summary>
+  </entry>
+</feed>
