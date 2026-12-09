@@ -7,7 +7,6 @@
 ## 1. Project Identity & Goal
 
 - **Project:** Automated Tech & Startup News Digest Pipeline (`news_digest`)
-- **Origin:** AI Engineer Intern — 3-Day Trial Task
 - **Core Objective:** Ingest tech/startup/hiring articles from 3+ web sources (2+ RSS/Atom feeds, 1+ HTML page), deduplicate overlapping stories into clusters, run strict LLM structured extraction into 4 editorial sections, verify extracted facts against source text, rank stories, and publish `edition.md` + `edition.json` via a minimal FastAPI API.
 
 ---
@@ -24,8 +23,12 @@
 - **Similarity / Dedup:** Pure-Python canonical URL normalization + token Jaccard / `difflib.SequenceMatcher` + entity/number overlap (avoids brittle C-extension dependencies or external vector DBs)
 
 ### Dev / Test Stack
-- `pytest` (unit & integration tests using saved HTML/RSS fixtures and mocked LLM payloads)
-- `pytest-asyncio` (or `anyio`) for async connector & pipeline tests
+- `pytest` (`9.2.0` installed in `.venv`) — unit & integration tests using saved HTML/RSS fixtures and `httpx.MockTransport`
+- `pytest-asyncio` (`1.5.0`, `asyncio_mode = "auto"`, `asyncio_default_fixture_loop_scope = "function"`)
+
+### Environment Notes
+- On Windows with Application Control enabled, `python -m venv .venv` works cleanly, whereas `uv venv` stub executables can be blocked by policy (`os error 4551`). Always use `.venv\Scripts\python.exe` created by stdlib `venv`.
+- Default configured sources in `src/news_digest/config.py`: `TechCrunch` (RSS), `Crunchbase News` (RSS), and `Y Combinator Blog` (HTML).
 
 ---
 
@@ -75,10 +78,12 @@
 
 ---
 
-## 5. Current Phase & Decisions Needed
+## 5. Current Phase & Progress
 
-- **Completed:** Workspace inspection (`src/news_digest/ingestion/` stub exists), Implementation Plan approved/created, initial documentation files (`README.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`).
+- **Completed:**
+  - **Phase 0:** Documentation & architecture blueprint (`README.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`).
+  - **Phase 1:** Project scaffolding (`pyproject.toml`, `.env.example`, `.gitignore`), `config.py`, `schemas.py`, modular ingestion (`ingestion/base.py`, `cleaner.py`, `rss.py`, `html.py`), saved RSS/Atom/HTML fixtures, and `tests/test_ingestion.py` (**6 passed in 0.82s**, zero warnings).
 - **Pending User Input (Optional / Defaults Available):**
-  - Preferred live LLM provider for demo (defaults to supporting Gemini & OpenAI-compatible via `.env`, plus offline mock).
-  - Preferred 2+ RSS & 1+ HTML sources (defaults will target reliable tech/startup/hiring feeds & pages).
-- **Next Up:** **Phase 1 (Day 1)** — `pyproject.toml`, `.env.example`, `schemas.py`, `config.py`, ingestion connectors + cleaner, URL normalizer + clusterer, and Day 1 unit tests with saved fixtures.
+  - Preferred live LLM provider for final demo (`LLM_PROVIDER`: `mock`, `openai`, or `gemini` in `.env.example`).
+  - Any custom RSS/HTML source overrides beyond the 3 defaults (`TechCrunch`, `Crunchbase News`, `Y Combinator Blog`).
+- **Next Up:** **Phase 2** — `src/news_digest/dedup/url_norm.py`, `src/news_digest/dedup/clusterer.py`, and `tests/test_dedup.py`.

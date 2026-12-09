@@ -1,8 +1,8 @@
 # Automated Tech & Startup News Digest Pipeline
 
-An automated news-gathering, deduplication, LLM structured extraction, fact-grounding, and digest-publishing pipeline built in Python for the **AI Engineer Intern — 3-Day Trial Task**.
+An automated news-gathering, deduplication, LLM structured extraction, fact-grounding, and digest-publishing pipeline built in Python
 
-> **Status:** Initial documentation & architecture blueprint established; building phase-by-phase (Day 1 → Day 2 → Day 3).
+> **Status:** Phase 1 (Scaffolding, Schemas & Multi-Source Ingestion) complete & verified (`6 passed`). Building Phase 2 next.
 
 ---
 
@@ -39,14 +39,15 @@ The pipeline collects tech, startup, and hiring news from multiple web sources (
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| **Phase 0: Docs & Blueprint** | `README.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` | In Progress |
-| **Phase 1 (Day 1): Ingestion & Dedup** | `pyproject.toml`, `.env.example`, schemas, RSS/HTML connectors, HTML cleaner, URL normalizer, story clusterer, Phase 1 tests | Planned |
-| **Phase 2 (Day 2): Extraction & Grounding** | Provider-agnostic LLM client + mock client, strict Pydantic extraction, anti-hallucination verifier, filter & ranker, Phase 2 tests | Planned |
-| **Phase 3 (Day 3): Digest, API & Polish** | `edition.md` & `edition.json` builder, SQLite store, FastAPI endpoints (`POST /editions/generate`, `GET /editions/latest`), CLI, `examples/`, Phase 3 tests | Planned |
+| **Phase 0: Docs & Blueprint** | `README.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` | Done |
+| **Phase 1: Scaffolding, Schemas & Ingestion** | `pyproject.toml`, `.env.example`, `.gitignore`, `config.py`, `schemas.py`, `ingestion/` (`base`, `cleaner`, `rss`, `html`), RSS/HTML fixtures, `test_ingestion.py` | **Done (6/6 tests passing)** |
+| **Phase 2: URL Normalization & Deduplication** | `dedup/url_norm.py`, `dedup/clusterer.py`, `test_dedup.py` | Next |
+| **Phase 3: LLM Extraction, Grounding & Ranking** | `extraction/` (`llm_client`, `prompts`, `extractor`), `grounding/` (`verifier`, `ranker`), `test_extraction_grounding.py` | Planned |
+| **Phase 4: Digest, API, CLI & Examples** | `digest/` (`builder`, `store`), `pipeline.py`, `api.py`, `cli.py`, `examples/edition.{md,json}`, `test_digest_builder.py`, `test_api.py` | Planned |
 
 ---
 
-## Planned Project Layout
+## Project Layout
 
 ```text
 .
@@ -54,30 +55,30 @@ The pipeline collects tech, startup, and hiring news from multiple web sources (
 ├── PROJECT_CONTEXT.md
 ├── ARCHITECTURE.md
 ├── .env.example
+├── .gitignore
 ├── pyproject.toml
-├── examples/
-│   ├── edition.md
-│   └── edition.json
+├── examples/                       # (Phase 4) Committed edition.md & edition.json
 ├── src/
 │   └── news_digest/
-│       ├── config.py
-│       ├── schemas.py
-│       ├── pipeline.py
-│       ├── api.py
-│       ├── cli.py
-│       ├── ingestion/
-│       ├── dedup/
-│       ├── extraction/
-│       ├── grounding/
-│       └── digest/
+│       ├── __init__.py
+│       ├── config.py               # Settings, SourceConfig, DEFAULT_SOURCES
+│       ├── schemas.py              # Pydantic v2 contracts across all stages
+│       ├── ingestion/              # (Phase 1) base, cleaner, rss, html
+│       ├── dedup/                  # (Phase 2) url_norm, clusterer
+│       ├── extraction/             # (Phase 3) llm_client, prompts, extractor
+│       ├── grounding/              # (Phase 3) verifier, ranker
+│       ├── digest/                 # (Phase 4) builder, store
+│       ├── pipeline.py             # (Phase 4) End-to-end orchestrator
+│       ├── api.py                  # (Phase 4) FastAPI publishing endpoints
+│       └── cli.py                  # (Phase 4) CLI runner
 └── tests/
-    ├── fixtures/
-    └── test_*.py
+    ├── fixtures/                   # Saved RSS, Atom, and HTML test fixtures
+    └── test_ingestion.py           # Phase 1 offline ingestion & cleaner tests
 ```
 
 ---
 
-## Setup & Usage *(Once Phases 1–3 Are Built)*
+## Setup & Usage
 
 ```bash
 # 1. Create virtual environment & install dependencies
@@ -85,14 +86,13 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
 
-# 2. Configure environment variables
+# 2. Configure environment variables (optional for offline tests)
 copy .env.example .env
-# Add your LLM API key (or run with mock mode for offline demos)
 
-# 3. Run offline test suite (no API key required)
-pytest
+# 3. Run offline test suite (no API keys or network required)
+pytest -v
 
-# 4. Run the FastAPI publishing server
+# 4. Run the FastAPI publishing server (available after Phase 4)
 uvicorn news_digest.api:app --reload
 ```
 
