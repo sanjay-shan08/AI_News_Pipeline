@@ -1,0 +1,66 @@
+{
+  "valid_fundraising": {
+    "relevance_score": 0.94,
+    "item": {
+      "section": "fundraising",
+      "company": "Veloce AI",
+      "round": "Series B",
+      "amount": "$42 million",
+      "investors": ["Sequoia Capital", "Benchmark"],
+      "summary": "Veloce AI raised $42M in Series B funding led by Sequoia Capital and Benchmark for enterprise model routing.",
+      "source_urls": [
+        "https://techcrunch.com/2026/12/08/veloce-ai-series-b",
+        "https://news.crunchbase.com/ai/veloce-ai-42m-series-b"
+      ]
+    }
+  },
+  "hallucinated_fundraising": {
+    "relevance_score": 0.90,
+    "item": {
+      "section": "fundraising",
+      "company": "Veloce AI",
+      "round": "Series C",
+      "amount": "$99M",
+      "investors": ["Sequoia Capital", "Phantom Capital"],
+      "summary": "Veloce AI raised $99M in Series C funding from Phantom Capital.",
+      "source_urls": [
+        "https://techcrunch.com/2026/12/08/veloce-ai-series-b",
+        "https://hallucinated.invalid/fake-scoop"
+      ]
+    }
+  },
+  "valid_talent_move": {
+    "relevance_score": 0.86,
+    "item": {
+      "section": "talent_moves",
+      "person": "Maya Lin",
+      "previous_role": "VP of Platform at Stripe",
+      "new_role": "Chief Product Officer at OrbitPay",
+      "summary": "OrbitPay appointed former Stripe VP Maya Lin as Chief Product Officer ahead of European expansion.",
+      "source_urls": [
+        "https://techcrunch.com/2026/12/08/maya-lin-orbitpay"
+      ]
+    }
+  },
+  "hallucinated_hiring": {
+    "relevance_score": 0.80,
+    "item": {
+      "section": "startups_hiring",
+      "company": "Kestrel Robotics",
+      "stage": "Seed",
+      "notable_roles": ["Founding Robotics Engineer", "Perception ML Lead"],
+      "apply_or_source_url": "https://evil-phish.invalid/apply",
+      "source_urls": []
+    }
+  },
+  "irrelevant_espresso": {
+    "relevance_score": 0.12,
+    "item": {
+      "section": "irrelevant",
+      "reason": "Consumer lifestyle roundup unrelated to startups or tech.",
+      "source_urls": [
+        "https://news.crunchbase.com/lifestyle/espresso-machines-2026"
+      ]
+    }
+  }
+}
