@@ -56,11 +56,11 @@ The system is organized into **5 clean layers** with strict unidirectional depen
 | `news_digest/extraction/extractor.py` | Implemented | Bounded-concurrency extraction per `StoryCluster`, strips code fences, validates strict `ExtractionResponse` with 1 repair retry, aggregates `TokenUsage` | `ClusterExtractor`, `ClusterExtractionOutcome`, `BatchExtractionResult` |
 | `news_digest/grounding/verifier.py` | Implemented | Anti-hallucination verifier: enforces exact cluster `source_urls` & `apply_or_source_url`, checks entities, contiguous funding round phrases, and normalized currency claims (`$42M` ↔ `$42 million`), flags `needs_review` | `verify_item()` |
 | `news_digest/grounding/ranker.py` | Implemented | Drops `irrelevant` or incomplete items and ranks remaining items by recency decay, cluster size, LLM relevance, and grounding score (with `needs_review` penalty) | `RankingResult`, `is_publishable()`, `compute_rank_score()`, `filter_and_rank()` |
-| `news_digest/digest/builder.py` | Planned (Phase 4) | Compiles ranked sections into newsletter Markdown (`edition.md`) and CMS JSON (`edition.json`) | `build_edition_markdown()`, `build_edition_json()` |
-| `news_digest/digest/store.py` | Planned (Phase 4) | SQLite persistence for draft editions + run stats, plus optional disk export of `edition.md` / `edition.json` | `EditionStore` |
-| `news_digest/pipeline.py` | Planned (Phase 4) | Coordinates ingestion → dedup → extraction → grounding/ranking → digest build → persistence | `NewsDigestPipeline.run()` |
-| `news_digest/api.py` | Planned (Phase 4) | Minimal FastAPI service exposing `POST /editions/generate`, `GET /editions/latest`, `GET /editions/latest/markdown`, `GET /health` | `app` |
-| `news_digest/cli.py` | Planned (Phase 4) | Local CLI runner for end-to-end generation and producing `examples/` artifacts | `main()` |
+| `news_digest/digest/builder.py` | Implemented | Compiles ranked sections into newsletter Markdown (`edition.md`) and CMS JSON (`edition.json`) | `assemble_edition()`, `build_edition_markdown()`, `build_edition_json()`, `dumps_edition_json()` |
+| `news_digest/digest/store.py` | Implemented | SQLite persistence for draft editions + run stats, plus disk export of `edition.md` / `edition.json` | `EditionStore` |
+| `news_digest/pipeline.py` | Implemented | Coordinates ingestion → dedup → extraction → grounding/ranking → digest build → persistence | `NewsDigestPipeline.run()` |
+| `news_digest/api.py` | Implemented | Minimal FastAPI service exposing `POST /editions/generate`, `GET /editions/latest`, `GET /editions/latest/markdown`, `GET /health` | `create_app()`, `app`, `GenerateEditionRequest` |
+| `news_digest/cli.py` | Implemented | Local CLI runner for end-to-end generation (`--mock`, `--fixtures-dir`) and producing `examples/` artifacts | `main()`, `parse_args()` |
 
 ---
 
@@ -126,7 +126,7 @@ The system is organized into **5 clean layers** with strict unidirectional depen
 
 ---
 
-## 5. SQLite Persistence Schema (Planned)
+## 5. SQLite Persistence Schema
 
 ```sql
 CREATE TABLE IF NOT EXISTS editions (
@@ -139,4 +139,4 @@ CREATE TABLE IF NOT EXISTS editions (
 );
 ```
 
-`GET /editions/latest` queries `ORDER BY created_at DESC LIMIT 1` and returns the parsed `payload_json` (`edition.json`).
+`GET /editions/latest` queries `ORDER BY created_at DESC, rowid DESC LIMIT 1` and returns the parsed `payload_json` (`edition.json`).
