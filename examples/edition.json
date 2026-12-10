@@ -1,0 +1,122 @@
+{
+  "edition_id": "ed_20261210_170727_5f18cc",
+  "generated_at": "2026-12-10T17:07:27.508567Z",
+  "status": "draft",
+  "run_stats": {
+    "items_fetched": 7,
+    "sources_succeeded": 3,
+    "sources_failed": 0,
+    "duplicates_merged": 1,
+    "clusters_total": 6,
+    "items_filtered_out": 2,
+    "items_published": 4,
+    "needs_review_count": 0,
+    "llm_tokens_used": 4192,
+    "llm_cost_estimate_usd": 0.000836,
+    "duration_seconds": 0.215
+  },
+  "sections": {
+    "fundraising": [
+      {
+        "cluster_id": "cluster_86dc41dd075a",
+        "section": "fundraising",
+        "data": {
+          "section": "fundraising",
+          "company": "Veloce AI",
+          "round": "Series B",
+          "amount": "$42 Million",
+          "investors": [
+            "Sequoia Capital",
+            "Benchmark"
+          ],
+          "summary": "Veloce AI secured $42 Million in funding to scale its platform.",
+          "source_urls": [
+            "https://news.crunchbase.com/ai/veloce-ai-42m-series-b",
+            "https://techcrunch.com/2026/12/08/veloce-ai-series-b"
+          ]
+        },
+        "published_at": "2026-12-08T15:15:00Z",
+        "source_count": 2,
+        "llm_relevance": 0.92,
+        "grounding_score": 1.0,
+        "needs_review": false,
+        "verification_notes": [],
+        "rank_score": 0.6968
+      }
+    ],
+    "talent_moves": [
+      {
+        "cluster_id": "cluster_e05f7d8425da",
+        "section": "talent_moves",
+        "data": {
+          "section": "talent_moves",
+          "person": "Maya Lin",
+          "previous_role": "VP of Platform at Stripe",
+          "new_role": "Chief Product Officer at OrbitPay",
+          "summary": "Maya Lin joined the leadership team to help lead expansion.",
+          "source_urls": [
+            "https://techcrunch.com/2026/12/08/maya-lin-orbitpay"
+          ]
+        },
+        "published_at": "2026-12-08T11:00:00Z",
+        "source_count": 1,
+        "llm_relevance": 0.85,
+        "grounding_score": 1.0,
+        "needs_review": false,
+        "verification_notes": [],
+        "rank_score": 0.5845
+      }
+    ],
+    "startups_hiring": [
+      {
+        "cluster_id": "cluster_cbec7e80e449",
+        "section": "startups_hiring",
+        "data": {
+          "section": "startups_hiring",
+          "company": "Kestrel Robotics",
+          "stage": "Seed",
+          "notable_roles": [
+            "Founding Systems Engineers",
+            "Founding Robotics Engineer",
+            "Perception ML Lead",
+            "Embedded Firmware Engineer"
+          ],
+          "apply_or_source_url": "https://example.org/blog/kestrel-robotics-hiring",
+          "source_urls": [
+            "https://example.org/blog/kestrel-robotics-hiring"
+          ]
+        },
+        "published_at": "2026-12-08T10:00:00Z",
+        "source_count": 1,
+        "llm_relevance": 0.82,
+        "grounding_score": 1.0,
+        "needs_review": false,
+        "verification_notes": [],
+        "rank_score": 0.5744
+      }
+    ],
+    "company_spotlight": [
+      {
+        "cluster_id": "cluster_079528c445e9",
+        "section": "company_spotlight",
+        "data": {
+          "section": "company_spotlight",
+          "company": "SynthGrid",
+          "what_they_do": "SynthGrid builds modern software infrastructure highlighted in recent coverage.",
+          "why_it_matters": "Addresses operational bottlenecks for technical teams.",
+          "source_urls": [
+            "https://example.org/blog/synthgrid-spotlight"
+          ]
+        },
+        "published_at": "2026-12-06T12:00:00Z",
+        "source_count": 1,
+        "llm_relevance": 0.72,
+        "grounding_score": 1.0,
+        "needs_review": false,
+        "verification_notes": [],
+        "rank_score": 0.4615
+      }
+    ]
+  },
+  "markdown_text": "# Tech & Startup News Digest\n\n**Edition:** `ed_20261210_170727_5f18cc` | **Generated:** 2026-12-10 17:07 UTC | **Published:** 4 stories (from 7 fetched, 1 duplicates merged)\n\n---\n\n## 1. Fundraising\n\n- **Veloce AI** (Series B — $42 Million): Veloce AI secured $42 Million in funding to scale its platform. | **Investors:** Sequoia Capital, Benchmark ([Source 1](https://news.crunchbase.com/ai/veloce-ai-42m-series-b) · [Source 2](https://techcrunch.com/2026/12/08/veloce-ai-series-b))\n\n## 2. Talent & Leadership Moves\n\n- **Maya Lin** (from VP of Platform at Stripe to Chief Product Officer at OrbitPay): Maya Lin joined the leadership team to help lead expansion. ([Source 1](https://techcrunch.com/2026/12/08/maya-lin-orbitpay))\n\n## 3. Startups Hiring\n\n- **Kestrel Robotics** (Seed) — **Roles:** Founding Systems Engineers, Founding Robotics Engineer, Perception ML Lead, Embedded Firmware Engineer ([Apply / Source](https://example.org/blog/kestrel-robotics-hiring))\n\n## 4. Company Spotlight\n\n### SynthGrid\n- **What they do:** SynthGrid builds modern software infrastructure highlighted in recent coverage.\n- **Why it matters:** Addresses operational bottlenecks for technical teams.\n- **Sources:** [Source 1](https://example.org/blog/synthgrid-spotlight)\n\n---\n\n## Pipeline Run Summary\n\n- **Sources succeeded / failed:** 3 / 0\n- **Items fetched:** 7\n- **Duplicates merged:** 1\n- **Story clusters evaluated:** 6\n- **Items filtered out:** 2\n- **Items published:** 4 (`needs_review`: 0)\n- **LLM tokens / est. cost:** 4,192 tokens ($0.000836)\n- **Duration:** 0.21s\n"
+}

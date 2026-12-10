@@ -237,7 +237,7 @@ def _heuristic_mock_response(user_prompt: str) -> str:
     if any(w in lower for w in ("is hiring", "hiring ", "careers page", "open roles", "founding ")):
         company = title.split(" Is Hiring")[0].split(" hiring")[0].strip()
         roles = re.findall(
-            r"\b(?:Founding\s+[A-Z][a-zA-Z\s]+Engineer|Perception\s+ML\s+Lead|Embedded\s+Firmware\s+Engineer)\b",
+            r"\b(?:Founding(?: [A-Z][a-zA-Z]+){1,3} Engineers?|Perception ML Lead|Embedded Firmware Engineer)\b",
             user_prompt,
         )
         stage_match = re.search(r"\b(Seed|Series\s+[A-F])\b", user_prompt, re.IGNORECASE)
@@ -254,14 +254,16 @@ def _heuristic_mock_response(user_prompt: str) -> str:
         }
         return json.dumps(payload)
 
-    # Check off-topic / lifestyle signals
-    if any(w in lower for w in ("espresso", "coffee", "lifestyle", "recipe")):
+    # Check off-topic / lifestyle / brief non-spotlight signals
+    if any(w in lower for w in ("espresso", "coffee", "lifestyle", "recipe")) or title.lower().startswith(
+        "brief note"
+    ):
         return json.dumps(
             {
                 "relevance_score": 0.1,
                 "item": {
                     "section": "irrelevant",
-                    "reason": "Consumer lifestyle article unrelated to tech/startups.",
+                    "reason": "Off-topic or generic note without actionable startup/company news.",
                     "source_urls": source_urls,
                 },
             }
