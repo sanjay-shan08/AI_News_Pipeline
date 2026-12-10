@@ -2,7 +2,7 @@
 
 An automated news-gathering, deduplication, LLM structured extraction, fact-grounding, and digest-publishing pipeline built in Python
 
-> **Status:** Phase 2 (URL Normalization & Story Deduplication) complete & verified (`12 passed`). Building Phase 3 next.
+> **Status:** Phase 3 (LLM Structured Extraction, Fact Grounding & Ranking) complete & verified (`20 passed`). Building Phase 4 next.
 
 ---
 
@@ -42,8 +42,8 @@ The pipeline collects tech, startup, and hiring news from multiple web sources (
 | **Phase 0: Docs & Blueprint** | `README.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` | Done |
 | **Phase 1: Scaffolding, Schemas & Ingestion** | `pyproject.toml`, `.env.example`, `.gitignore`, `config.py`, `schemas.py`, `ingestion/` (`base`, `cleaner`, `rss`, `html`), RSS/HTML fixtures, `test_ingestion.py` | **Done (6/6 tests passing)** |
 | **Phase 2: URL Normalization & Deduplication** | `dedup/url_norm.py`, `dedup/clusterer.py`, `test_dedup.py` | **Done (6/6 tests passing)** |
-| **Phase 3: LLM Extraction, Grounding & Ranking** | `extraction/` (`llm_client`, `prompts`, `extractor`), `grounding/` (`verifier`, `ranker`), `test_extraction_grounding.py` | Next |
-| **Phase 4: Digest, API, CLI & Examples** | `digest/` (`builder`, `store`), `pipeline.py`, `api.py`, `cli.py`, `examples/edition.{md,json}`, `test_digest_builder.py`, `test_api.py` | Planned |
+| **Phase 3: LLM Extraction, Grounding & Ranking** | `extraction/` (`llm_client`, `prompts`, `extractor`), `grounding/` (`verifier`, `ranker`), `test_extraction_grounding.py` | **Done (8/8 tests passing)** |
+| **Phase 4: Digest, API, CLI & Examples** | `digest/` (`builder`, `store`), `pipeline.py`, `api.py`, `cli.py`, `examples/edition.{md,json}`, `test_digest_builder.py`, `test_api.py` | Next |
 
 ---
 
@@ -72,9 +72,10 @@ The pipeline collects tech, startup, and hiring news from multiple web sources (
 │       ├── api.py                  # (Phase 4) FastAPI publishing endpoints
 │       └── cli.py                  # (Phase 4) CLI runner
 └── tests/
-    ├── fixtures/                   # Saved RSS, Atom, and HTML test fixtures
+    ├── fixtures/                   # Saved RSS, Atom, HTML, and LLM JSON fixtures
     ├── test_ingestion.py           # Phase 1 offline ingestion & cleaner tests
-    └── test_dedup.py               # Phase 2 offline URL norm & clustering tests
+    ├── test_dedup.py               # Phase 2 offline URL norm & clustering tests
+    └── test_extraction_grounding.py # Phase 3 offline extraction, grounding & ranking tests
 ```
 
 ---
