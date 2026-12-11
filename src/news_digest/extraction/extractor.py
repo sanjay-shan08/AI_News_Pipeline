@@ -63,7 +63,7 @@ class ClusterExtractor:
         self,
         llm_client: LLMClient,
         *,
-        max_concurrency: int = 5,
+        max_concurrency: int = 3,
         max_text_chars: int = 6000,
         retry_on_invalid_json: bool = True,
     ) -> None:

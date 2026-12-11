@@ -28,7 +28,7 @@
 
 ### Environment Notes
 - On Windows with Application Control enabled, `python -m venv .venv` works cleanly, whereas `uv venv` stub executables can be blocked by policy (`os error 4551`). Always use `.venv\Scripts\python.exe` created by stdlib `venv`.
-- Default configured sources in `src/news_digest/config.py`: `TechCrunch` (RSS), `Crunchbase News` (RSS), and `Y Combinator Blog` (HTML).
+- Default configured sources in `src/news_digest/config.py`: `TechCrunch` (RSS), `Crunchbase News` (RSS), and `Y Combinator Jobs (HN)` (HTML).
 
 ---
 

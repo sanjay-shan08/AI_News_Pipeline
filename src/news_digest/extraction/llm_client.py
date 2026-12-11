@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 from abc import ABC, abstractmethod
 from collections.abc import Callable
+from typing import Any
 
 import httpx
 
@@ -22,6 +24,42 @@ def compute_cost_usd(
     """Compute estimated USD cost from token counts and per-1M token rates."""
     cost = (prompt_tokens * input_cost_per_1m + completion_tokens * output_cost_per_1m) / 1_000_000.0
     return round(cost, 6)
+
+
+async def _post_json_with_retry(
+    *,
+    url: str,
+    payload: dict[str, Any],
+    headers: dict[str, str],
+    timeout_seconds: float,
+    http_client: httpx.AsyncClient | None = None,
+    max_retries: int = 3,
+) -> dict[str, Any]:
+    """POST JSON with bounded exponential backoff on HTTP 429 / 5xx rate-limit errors."""
+    owns_client = http_client is None
+    client = http_client or httpx.AsyncClient(timeout=timeout_seconds)
+    try:
+        for attempt in range(max_retries + 1):
+            response = await client.post(
+                url,
+                json=payload,
+                headers=headers,
+                timeout=timeout_seconds,
+            )
+            if response.status_code in (429, 502, 503, 504) and attempt < max_retries:
+                retry_after = response.headers.get("Retry-After")
+                try:
+                    delay = float(retry_after) if retry_after else float(2 ** (attempt + 1))
+                except ValueError:
+                    delay = float(2 ** (attempt + 1))
+                await asyncio.sleep(min(delay, 15.0))
+                continue
+            response.raise_for_status()
+            return response.json()
+        raise RuntimeError("Exceeded retry attempts without returning a response.")
+    finally:
+        if owns_client:
+            await client.aclose()
 
 
 class LLMClient(ABC):
@@ -70,15 +108,13 @@ class OpenAICompatClient(LLMClient):
             "Content-Type": "application/json",
         }
 
-        owns_client = self._http_client is None
-        client = self._http_client or httpx.AsyncClient(timeout=self.timeout_seconds)
-        try:
-            response = await client.post(url, json=payload, headers=headers, timeout=self.timeout_seconds)
-            response.raise_for_status()
-            data = response.json()
-        finally:
-            if owns_client:
-                await client.aclose()
+        data = await _post_json_with_retry(
+            url=url,
+            payload=payload,
+            headers=headers,
+            timeout_seconds=self.timeout_seconds,
+            http_client=self._http_client,
+        )
 
         content = data["choices"][0]["message"]["content"]
         usage_raw = data.get("usage") or {}
@@ -106,7 +142,7 @@ class GeminiClient(LLMClient):
         self,
         *,
         api_key: str,
-        model: str = "gemini-2.5-flash",
+        model: str = "gemini-3.5-flash-lite",
         base_url: str = "https://generativelanguage.googleapis.com/v1beta",
         input_cost_per_1m: float = 0.15,
         output_cost_per_1m: float = 0.60,
@@ -133,15 +169,13 @@ class GeminiClient(LLMClient):
         }
         headers = {"Content-Type": "application/json", "x-goog-api-key": self.api_key}
 
-        owns_client = self._http_client is None
-        client = self._http_client or httpx.AsyncClient(timeout=self.timeout_seconds)
-        try:
-            response = await client.post(url, json=payload, headers=headers, timeout=self.timeout_seconds)
-            response.raise_for_status()
-            data = response.json()
-        finally:
-            if owns_client:
-                await client.aclose()
+        data = await _post_json_with_retry(
+            url=url,
+            payload=payload,
+            headers=headers,
+            timeout_seconds=self.timeout_seconds,
+            http_client=self._http_client,
+        )
 
         content = data["candidates"][0]["content"]["parts"][0]["text"]
         meta = data.get("usageMetadata") or {}
